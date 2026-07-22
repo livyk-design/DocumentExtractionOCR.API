@@ -1,0 +1,30 @@
+[
+  {
+    "type": "EOB",
+    "description": "Explanation of Benefits document containing claim summary and adjustment information",
+    "regex": "(Explanations?\\s*of\\s*Benefits?|EOB)",
+    "outputs": {
+      "files": [
+        {
+          "jsonName": "EOB_claim_summary.json",
+          "role": "claim_summary",
+          "description": "Extracted high-level claim metadata (claim ID, patient, payer, dates, totals)"
+        }
+      ]
+    }
+  },
+  {
+    "type": "Invoice",
+    "description": "Invoice document containing billing information, vendor/customer details, line items, taxes, and payment totals.",
+    "regex": "(?i)\\binvoice\\b",
+    "outputs": {
+      "files": [
+        {
+          "jsonName": "invoice_summary.json",
+          "role": "invoice_summary",
+          "description": "Extracted invoice metadata including invoice number, issue date, due date, reference, vendor, customer, subtotal, taxes, currency, and total due."
+        }
+      ]
+    }
+  }
+]

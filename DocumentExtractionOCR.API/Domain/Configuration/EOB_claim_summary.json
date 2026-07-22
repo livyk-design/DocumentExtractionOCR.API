@@ -1,0 +1,296 @@
+{
+  "csvFileName": "eob_summary.csv",
+  "regexIdentifiers": [
+    {
+      "name": "eob_number",
+      "description": "Unique EOB identifier",
+      "patterns": [
+        {
+          "regex": "EOB\\s*Number\\s*[:;]?\\s*([A-Za-z0-9-]+)",
+          "extract_group": 1
+        }
+      ]
+    },
+    {
+      "name": "eob_date",
+      "description": "Date shown on the EOB",
+      "patterns": [
+        {
+          "regex": "[?E]?OB\\s*Date\\s*[:;]?\\s*(\\d{1,2}\\s*/\\s*\\d{1,2}\\s*/\\s*\\d{4})",
+          "extract_group": 1
+        }
+      ],
+      "dataType": "date"
+    },
+    {
+      "name": "claim_number",
+      "description": "Unique insurance claim number",
+      "patterns": [
+        {
+          "regex": "Claim\\s*Number\\s*[:;]?\\s*([A-Za-z0-9-]+)",
+          "extract_group": 1
+        }
+      ]
+    },
+    {
+      "name": "member_name",
+      "description": "Name of the insured member",
+      "patterns": [
+        {
+          "regex": "MEMBER\\s+([A-Za-z][A-Za-z'.-]*(?:\\s+[A-Za-z][A-Za-z'.-]*){1,2})(?=\\s+Member\\s*ID)",
+          "extract_group": 1
+        }
+      ]
+    },
+    {
+      "name": "member_id",
+      "description": "Insurance member identifier",
+      "patterns": [
+        {
+          "regex": "Member\\s*ID\\s*[:;]?\\s*([A-Za-z0-9-]+)",
+          "extract_group": 1
+        }
+      ]
+    },
+    {
+      "name": "group_id",
+      "description": "Insurance group identifier",
+      "patterns": [
+        {
+          "regex": "Group\\s*ID\\s*[:;]?\\s*([A-Za-z0-9-]+)",
+          "extract_group": 1
+        }
+      ]
+    },
+    {
+      "name": "plan_name",
+      "description": "Member insurance plan",
+      "patterns": [
+        {
+            "regex": "\\bPlan\\b\\s*[:;]\\s*([^\\r\\n]+?)(?=\\s*(?:IM\\s+INFORMATION|CLAIM\\s+INFORMATION|Claim\\s+Number)|\\r?\\n|$)",
+            "extract_group": 1
+        }
+      ]
+    },
+    {
+      "name": "payer_name",
+      "description": "Insurance payer name",
+      "patterns": [
+        {
+          "regex": "(NorthBridge)(?=.{0,150}?Health\\s+Plans)",
+          "extract_group": 1
+        },
+        {
+          "regex": "(NorthBridge\\s+Health\\s+Plans)",
+          "extract_group": 1
+        }
+      ]
+    },
+    {
+      "name": "provider_name",
+      "description": "Provider that rendered the services",
+      "patterns": [
+        {
+          "regex": "Provider\\s*[:;]?\\s*(.+?)(?=\\s+Claim\\s+Received)",
+          "extract_group": 1
+        }
+      ]
+    },
+    {
+      "name": "provider_npi",
+      "description": "National Provider Identifier",
+      "patterns": [
+        {
+          "regex": "Provider\\s*NPI\\s*[:;]?\\s*(\\d{10})",
+          "extract_group": 1
+        }
+      ]
+    },
+    {
+      "name": "service_date_start",
+      "description": "Beginning of the service date range",
+      "patterns": [
+        {
+          "regex": "Date\\s*\\(s\\)\\s*of\\s*Service\\s*[:;]?\\s*(\\d{1,2}\\s*/\\s*\\d{1,2}\\s*/\\s*\\d{4})\\s*[~\\-]",
+          "extract_group": 1
+        }
+      ],
+      "dataType": "date"
+    },
+    {
+      "name": "service_date_end",
+      "description": "End of the service date range",
+      "patterns": [
+        {
+          "regex": "Date\\s*\\(s\\)\\s*of\\s*Service\\s*[:;]?\\s*\\d{1,2}\\s*/\\s*\\d{1,2}\\s*/\\s*\\d{4}\\s*[~\\-]\\s*(\\d{1,2}\\s*/\\s*\\d{1,2}\\s*/\\s*\\d{4})",
+          "extract_group": 1
+        }
+      ],
+      "dataType": "date"
+    },
+    {
+      "name": "claim_received",
+      "description": "Date the payer received the claim",
+      "patterns": [
+        {
+          "regex": "Claim\\s*Received\\s*[:;]?\\s*(\\d{1,2}\\s*/\\s*\\d{1,2}\\s*/\\s*\\d{4})",
+          "extract_group": 1
+        }
+      ],
+      "dataType": "date"
+    },
+    {
+      "name": "claim_processed",
+      "description": "Date the payer processed the claim",
+      "patterns": [
+        {
+          "regex": "Claim\\s*Processed\\s*[:;]?\\s*(\\d{1,2}\\s*/\\s*\\d{1,2}\\s*/\\s*\\d{4})",
+          "extract_group": 1
+        }
+      ],
+      "dataType": "date"
+    },
+    {
+      "name": "total_billed_charges",
+      "description": "Total charges submitted by the provider",
+      "patterns": [
+        {
+          "regex": "Total\\s*Billed\\s*Charges\\s*\\$\\s*(\\d{1,3}(?:,\\d{3})*\\s*\\.\\s*\\d\\s*\\d)",
+          "extract_group": 1
+        }
+      ],
+      "dataType": "money"
+    },
+    {
+      "name": "allowed_amount",
+      "description": "Amount allowed by the payer",
+      "patterns": [
+        {
+          "regex": "Allowed\\s*Amount\\s*\\$\\s*(\\d{1,3}(?:,\\d{3})*\\s*\\.\\s*\\d\\s*\\d)",
+          "extract_group": 1
+        }
+      ],
+      "dataType": "money"
+    },
+    {
+      "name": "plan_discount",
+      "description": "Discount negotiated by the health plan",
+      "patterns": [
+        {
+          "regex": "Plan\\s*Discount\\s*\\$\\s*(\\d{1,3}(?:,\\d{3})*\\s*\\.\\s*\\d\\s*\\d)",
+          "extract_group": 1
+        }
+      ],
+      "dataType": "money"
+    },
+    {
+      "name": "deductible",
+      "description": "Amount applied to the deductible",
+      "patterns": [
+        {
+          "regex": "Deductible\\s*\\$\\s*(\\d{1,3}(?:,\\d{3})*\\s*\\.\\s*\\d\\s*\\d)",
+          "extract_group": 1
+        }
+      ],
+      "dataType": "money"
+    },
+    {
+      "name": "coinsurance",
+      "description": "Patient coinsurance amount",
+      "patterns": [
+        {
+          "regex": "Co(?:in|m)surance\\s*[:;]?\\s*\\$\\s*(\\d{1,3}(?:,\\d{3})*\\s*\\.\\s*\\d\\s*\\d)",
+          "extract_group": 1
+        }
+      ],
+      "dataType": "money"
+    },
+    {
+      "name": "copayment",
+      "description": "Patient copayment amount",
+      "patterns": [
+        {
+          "regex": "Copayment\\s*\\$\\s*(\\d{1,3}(?:,\\d{3})*\\s*\\.\\s*\\d\\s*\\d)",
+          "extract_group": 1
+        }
+      ],
+      "dataType": "money"
+    },
+    {
+      "name": "plan_paid",
+      "description": "Amount paid by the insurance plan",
+      "patterns": [
+        {
+          "regex": "Plan\\s*Paid\\s*\\$\\s*(\\d{1,3}(?:,\\d{3})*\\s*\\.\\s*\\d\\s*\\d)",
+          "extract_group": 1
+        }
+      ],
+      "dataType": "money"
+    },
+    {
+      "name": "patient_responsibility",
+      "description": "Total amount owed by the patient",
+      "patterns": [
+        {
+          "regex": "Total\\s*Patient\\s*Responsi(?:bility)?\\s*\\$\\s*(\\d{1,3}(?:,\\d{3})*\\s*\\.\\s*\\d\\s*\\d)",
+          "extract_group": 1
+        },
+        {
+          "regex": "Patient\\s*Responsibility\\s*\\$\\s*(\\d{1,3}(?:,\\d{3})*\\s*\\.\\s*\\d\\s*\\d)",
+          "extract_group": 1
+        }
+      ],
+      "dataType": "money"
+    },
+    {
+      "name": "total_payment_amount",
+      "description": "Total payment issued by the payer",
+      "patterns": [
+        {
+          "regex": "TOTAL\\s*PAYMENT\\s*AMOUNT\\s*\\$\\s*(\\d{1,3}(?:,\\d{3})*\\s*\\.\\s*\\d\\s*\\d)",
+          "extract_group": 1
+        },
+        {
+          "regex": "Plan\\s*Paid\\s*\\$\\s*(\\d{1,3}(?:,\\d{3})*\\s*\\.\\s*\\d\\s*\\d)",
+          "extract_group": 1
+        }
+      ],
+      "dataType": "money"
+    },
+    {
+      "name": "payment_method",
+      "description": "Method used to issue the claim payment",
+      "patterns": [
+        {
+          "regex": "Payment\\s*Method\\s*[:;]?\\s*([A-Za-z][A-Za-z ]*?\\([A-Za-z]+\\))",
+          "extract_group": 1
+        },
+        {
+          "regex": "Payment\\s*Method\\s*[:;]?\\s*(.+?)(?=\\s+Reference\\s*Number)",
+          "extract_group": 1
+        }
+      ]
+    },
+    {
+      "name": "payment_reference_number",
+      "description": "Reference number associated with the payment",
+      "patterns": [
+        {
+          "regex": "Reference\\s*Number\\s*[:;]?\\s*([A-Za-z0-9-]+)",
+          "extract_group": 1
+        }
+      ]
+    },
+    {
+      "name": "payment_date",
+      "description": "Date the claim payment was issued",
+      "patterns": [
+        {
+          "regex": "Payment\\s*Date\\s*[:;]?\\s*(\\d{1,2}\\s*/\\s*\\d{1,2}\\s*/\\s*\\d{4})",
+          "extract_group": 1
+        }
+      ],
+      "dataType": "date"
+    }
+  ]
+}
