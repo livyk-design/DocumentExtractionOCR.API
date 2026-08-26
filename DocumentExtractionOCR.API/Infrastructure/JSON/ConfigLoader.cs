@@ -1,6 +1,6 @@
 ﻿using System.Text.Json;
 
-namespace DocumentExtractionOCR.API.Service.JSON
+namespace DocumentExtractionOCR.API.Infrastructure.JSON
 {
     public static class ConfigLoader
     {
@@ -13,8 +13,6 @@ namespace DocumentExtractionOCR.API.Service.JSON
         {
             if (!File.Exists(path))
                 throw new FileNotFoundException($"Configuration file not found : {path}");
-
-            Console.WriteLine($"Loading config from: {path}");
 
             string json = File.ReadAllText(path);
 

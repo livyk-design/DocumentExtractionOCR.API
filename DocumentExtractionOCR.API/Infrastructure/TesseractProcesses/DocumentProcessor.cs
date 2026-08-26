@@ -1,10 +1,10 @@
 ﻿using DocumentExtractionOCR.API.Domain.Models;
+using DocumentExtractionOCR.API.Infrastructure.OpenCvProcesses;
 using DocumentExtractionOCR.API.Interfaces;
-using DocumentExtractionOCR.API.Service.CleanUp;
 using OpenCvSharp;
 using System.Runtime.CompilerServices;
 
-namespace DocumentExtractionOCR.API.Service.TesseractProcesses
+namespace DocumentExtractionOCR.API.Infrastructure.TesseractProcesses
 {
     public class DocumentProcessor : IOcrProcessor
     {

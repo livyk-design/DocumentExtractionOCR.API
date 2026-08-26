@@ -3,15 +3,20 @@ using DocumentExtractionOCR.API.Utilities;
 using OpenCvSharp;
 using Tesseract;
 
-namespace DocumentExtractionOCR.API.Service.TesseractProcesses
+namespace DocumentExtractionOCR.API.Infrastructure.TesseractProcesses
 {
-    public class OcrService
+    public class OcrService (ILogger<OcrService> logger)
     {
         private readonly string tessPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "tessdata");
 
+        private readonly ILogger<OcrService> _logger = logger;
+
         public OcrResult Run(Mat img)
         {
-            Console.WriteLine($"{DateTime.Now} : Accessing {tessPath}");
+            _logger.LogInformation(
+                "Accessing {TessPath} to use Tesseract processes",
+                tessPath);
+
             using var engine = new TesseractEngine(tessPath, "eng", EngineMode.LstmOnly);
 
             using var pix = ImageConverter.MatToPix(img);

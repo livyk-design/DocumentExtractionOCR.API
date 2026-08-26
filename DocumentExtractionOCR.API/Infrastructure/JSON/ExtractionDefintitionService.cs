@@ -1,6 +1,6 @@
 ﻿using DocumentExtractionOCR.API.Domain.Models.JSON;
 
-namespace DocumentExtractionOCR.API.Service.JSON
+namespace DocumentExtractionOCR.API.Infrastructure.JSON
 {
     public class ExtractionDefintitionService
     {

@@ -1,6 +1,6 @@
 ﻿using OpenCvSharp;
 
-namespace DocumentExtractionOCR.API.Service.CleanUp
+namespace DocumentExtractionOCR.API.Infrastructure.OpenCvProcesses
 {
     public class OpenCvFilters
     {

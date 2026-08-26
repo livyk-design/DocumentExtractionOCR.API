@@ -2,7 +2,8 @@
 {
     public interface IFileStorageService
     {
-        Task<string> SaveTemporaryFile(IFormFile file);
+        Task<string> SaveTemporaryFileAsync(IFormFile file, CancellationToken ct = default);
+        Task<string> CopyTemporaryFileAsync(string filePath, CancellationToken ct = default);
         void DeleteFile(string path);
     }
 }

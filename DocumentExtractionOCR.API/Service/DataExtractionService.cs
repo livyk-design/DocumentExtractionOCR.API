@@ -1,6 +1,6 @@
 ﻿using DocumentExtractionOCR.API.Domain.Models;
 using DocumentExtractionOCR.API.Domain.Models.JSON;
-using DocumentExtractionOCR.API.Service.JSON;
+using DocumentExtractionOCR.API.Infrastructure.JSON;
 using DocumentExtractionOCR.API.Utilities;
 using Microsoft.AspNetCore.Hosting;
 using System;
@@ -12,11 +12,13 @@ namespace DocumentExtractionOCR.API.Service
     public class DataExtractionService(
         ExtractionDefintitionService loader,
         ConfigService configService,
-        IWebHostEnvironment environment)
+        IWebHostEnvironment environment,
+        ILogger<DataExtractionService> logger)
     {
         private readonly ExtractionDefintitionService _loader = loader;
         private readonly ConfigService _configService = configService;
         private readonly IWebHostEnvironment _environment = environment;
+        private readonly ILogger<DataExtractionService> _logger = logger;
 
         public List<ExtractionResult> Extract(string imagePath, string text)
         {
@@ -25,39 +27,48 @@ namespace DocumentExtractionOCR.API.Service
             var type = _configService.DetectDocumentType(text)
                 ?? throw new Exception("Type could not be found");
 
-            Console.WriteLine($"{DateTime.Now} : [INFO] : Detected type : {type.Type}");
+            _logger.LogInformation(
+                "Detected type : {Type}",
+                type.Type);
 
             foreach (var file in type.Outputs.Files)
             {
                 var configPath = Path.Combine(_environment.ContentRootPath, "Domain", "Configuration", file.JsonName);
 
-                Console.WriteLine($"{DateTime.Now} : [INFO] : Using JSON path : {configPath}");
+                _logger.LogInformation(
+                    "Using JSON path : {ConfigPath}",
+                    configPath);
 
                 var fields = new Dictionary<string, string>();
 
                 var definition = _loader.LoadDefintiton(configPath);
 
                 //Get CSV name from the extraction definition
-                string csvPath = definition.CsvFileName;
+                string path = definition.ExportFileName;
 
-                if (string.IsNullOrWhiteSpace(csvPath))
+                if (string.IsNullOrWhiteSpace(path))
                     throw new ArgumentException("CSV path is empty");
 
-                csvPath = csvPath.EndsWith(".csv") ? csvPath : $"{csvPath}.csv";
 
-                Console.WriteLine($"{DateTime.Now} : [INFO] : Found csv : {csvPath}");
+               _logger.LogInformation(
+                   "Found export path : {Path}",
+                   path);
 
                 foreach (var identifier in definition.RegexIdentifiers)
                 {
-                    Console.WriteLine($"{DateTime.Now} : [INFO] : Searching for : {identifier.Name}");
+                    _logger.LogInformation(
+                    "Searching for : {Name}",
+                    identifier.Name);
+
                     var matches = identifier.Patterns
                         .SelectMany(x =>
                             ExtractMatches(text, x))
                         .ToList();
 
                     //Reporting if there are zero matches, 1 matches, 2 matches, etc.
-                    Console.WriteLine($"{DateTime.Now} : [INFO] : Found {matches.Count} "
-                        + $"{(matches.Count == 1 ? "match" : "matches")}");
+                    string logLine = $"Found {matches.Count} "
+                        + $"{(matches.Count == 1 ? "match" : "matches")}";
+                    _logger.LogInformation(logLine);
 
                     if (matches.Count > 0)
                     {
@@ -67,17 +78,25 @@ namespace DocumentExtractionOCR.API.Service
 
                         if (dataType == "date")
                         {
-                            Console.WriteLine($"{DateTime.Now} : Attempting to reformat date : {match}");
+                            _logger.LogInformation(
+                                "Attempting to reformat date : {Match}",
+                                match);
+
                             match = NormalizeDate.Format(match);
                         }
                         else if (dataType == "money")
                         {
-                            Console.WriteLine($"{DateTime.Now} : [INFO] : Attempting to reformat money : {match}");
+                            _logger.LogInformation(
+                                "Attempting to reformat money : {Match}",
+                                match);
+
                             match = NormalizeMoney.Format(match);
                         }
                         else
                         {
-                            Console.WriteLine($"{DateTime.Now} : [INFO] : Nothing to re-format : {match}");
+                            _logger.LogInformation(
+                            "Nothing to re-format : {Match}",
+                            match);
                         }
 
                         //Wrapping text containing a comma in double quotes, so it doesn't interfere with how data is delimited in csv
@@ -89,7 +108,9 @@ namespace DocumentExtractionOCR.API.Service
                         //Trimming the spaces from beginning and end so that it is more uniform
                         match = match.TrimStart().TrimEnd();
 
-                        Console.WriteLine($"{DateTime.Now} : [INFO] : We will be choosing this match : {match}");
+                        _logger.LogInformation(
+                            "We will be choosing this match : {Match}",
+                            match);
 
                         fields.Add(identifier.Name, match);
 
@@ -102,7 +123,7 @@ namespace DocumentExtractionOCR.API.Service
                 results.Add(new ExtractionResult
                 {
                     ImagePath = imagePath,
-                    CSVPath = csvPath,
+                    ExportFilePath = path,
                     Type = type.Type,
                     ContentFound = fields
                 });

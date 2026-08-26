@@ -2,7 +2,7 @@
 using System.Security.Cryptography.X509Certificates;
 using Tesseract;
 
-namespace DocumentExtractionOCR.API.Service.TesseractProcesses
+namespace DocumentExtractionOCR.API.Infrastructure.TesseractProcesses
 {
     internal static class OcrEvaluator
     {

@@ -1,4 +1,4 @@
-﻿using DocumentExtractionOCR.API.Service.JSON;
+﻿using DocumentExtractionOCR.API.Infrastructure.JSON;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DocumentExtractionOCR.API.Controllers
